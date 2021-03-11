@@ -133,7 +133,7 @@
 ```json
 {
     "error": {
-        "message": "Not found thing"
+        "message": "Not found thing",
         "code": 404
     },
     "payload" : {}
