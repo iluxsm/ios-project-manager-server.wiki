@@ -121,9 +121,21 @@
 | `/thing/:id`    | DELETE | 할 일 삭제하기 |
 
 ### Response Sample Code
+삭제 성공
 ```json
 {
     "error": null,
+    "payload" : {}
+}
+```
+
+
+```json
+{
+    "error": {
+        "message": "Not found thing"
+        "code": 404
+    },
     "payload" : {}
 }
 ```
