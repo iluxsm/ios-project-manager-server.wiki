@@ -107,9 +107,21 @@
 | `state`       | String | N | 수정할 일의 현재 상태 |
 
 ### Response Sample Code
+수정 성공 (유효한 id 값)
 ```json
 {
     "error": null,
+    "payload" : {}
+}
+```
+
+수정 실패 (유효하지 않은 id 값)
+```json
+{
+    "error": {
+        "message": "Not found.",
+        "code": 404
+    },
     "payload" : {}
 }
 ```
@@ -121,7 +133,7 @@
 | `/thing/:id`    | DELETE | 할 일 삭제하기 |
 
 ### Response Sample Code
-삭제 성공
+삭제 성공 (유효한 id 값)
 ```json
 {
     "error": null,
@@ -129,11 +141,11 @@
 }
 ```
 
-
+삭제 실패 (유효하지 않은 id 값)
 ```json
 {
     "error": {
-        "message": "Not found thing",
+        "message": "Not found.",
         "code": 404
     },
     "payload" : {}
