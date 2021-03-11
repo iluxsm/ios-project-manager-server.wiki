@@ -15,12 +15,12 @@
 | `/things` | GET    | 할 일 목록                               |
 
 ### Response
-| 파라미터      | 타입 | 필수여부 | 설명 |
+| 파라미터      | 타입 | 설명 |       |
 |-----------------|--------|-------------------------|-----------------------------------------|
-| `id` | Number    | Y       | 불러올 일의 고유한 id 값 |
-| `title` | String    | Y       | 불러올 일의 제목 |
-| `description` | String    | Y       | 불러올 일의 세부내용 |
-| `due_date` | Number   | Y       | 불러올 일의 기한, unix_timestamp |
+| `id` | Number    | 불러올 일의 고유한 id 값 |  |
+| `title` | String    | 불러올 일의 제목 |  |
+| `description` | String    | 불러올 일의 세부내용 | optional |
+| `due_date` | Number   | 불러올 일의 기한(unix_timestamp) | optional |
 
 ### Response Sample Code
 ```json
@@ -77,9 +77,9 @@
 | `due_date` | Number | N | 추가할 일의 기한, unix_timestamp |
 
 ### Response
-| 파라미터 | 타입 | 필수여부 | 설명 |
+| 파라미터 | 타입 | 설명 |     |
 |--------|-----|-------|-----|
-| `id` | Number | Y | 추가할 일의 고유한 id 값 |
+| `id` | Number | 추가할 일의 고유한 id 값 |    |
 
 ### Response Sample Code
 ```json
@@ -105,8 +105,6 @@
 | `description` | String | N | 수정할 일의 세부내용 |
 | `due_date`     | Number | N | 수정할 일의 기한   |
 | `state`       | String | N | 수정할 일의 현재 상태 |
-
-### Response
 
 ### Response Sample Code
 ```json
