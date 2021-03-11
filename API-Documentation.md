@@ -85,7 +85,7 @@
 ```json
 {
     "error": null,
-    "payload" : {
+    "payload": {
         "id": 2
     }
 }
