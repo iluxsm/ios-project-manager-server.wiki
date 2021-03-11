@@ -1,0 +1,131 @@
+# API 명세
+> iOS Project Manager API Documentation
+<br/>
+
+## 공통 응답 형식
+| 파라미터 | 설명 |
+|--------|-----|
+|`error`| 성공했을 때 null, 실패했을 때 error message 담아서 전달 |
+|`payload`| 헤더와 메타 데이터를 제외한 실질적인 데이터 |
+<br/>
+
+## 할 일 목록 불러오기 
+| Path            | Method | Description                                                      |
+|-----------------|--------|------------------------------------------------------------------|
+| `/things` | GET    | 할 일 목록                               |
+
+### Response
+| 파라미터      | 타입 | 필수여부 | 설명 |
+|-----------------|--------|-------------------------|-----------------------------------------|
+| `id` | Number    | Y       | 불러올 일의 고유한 id 값 |
+| `title` | String    | Y       | 불러올 일의 제목 |
+| `description` | String    | Y       | 불러올 일의 세부내용 |
+| `due_date` | Number   | Y       | 불러올 일의 기한, unix_timestamp |
+
+### Response Sample Code
+```json
+{
+    "error": null,
+    "payload": [
+        {
+            "state": "todo",
+            "list": [
+                {
+                    "id": 1,
+                    "title": "UML 작성하기",
+                    "description": "UML은 Application의 구조를 표현하고 의사를 전달하는데 아주 훌륭한 도구입니다.\n UML을 작성해 봅시다.",
+                    "due_date": 1611523563.719116
+                },
+                {
+                    "id": 3,
+                    "title": "밥 먹기",
+                    "description": "영양가 있고 맛있는 밥을 먹읍시다.",
+                    "due_date": 1253243563.234236
+                }
+            ]
+        },
+        {
+            "state": "doing",
+            "list": [
+                {
+                    "id": 2,
+                    "title": "API 설계하기",
+                    "description": null,
+                    "due_date": 1611523563.719116
+                }
+            ]
+        },
+        {
+            "state": "done",
+            "list": []
+        }
+    ]
+}
+```
+<br/>
+
+## 할 일 추가하기
+| Path    | Method | Description      |                                                                  |
+|---------|--------|------------------|------------------------------------------------------------------|
+| `/thing` | POST   | 할 일 추가하기    | default state="todo" |
+
+### Request
+| 파라미터      | 타입 | 필수여부 | 설명 |
+|-----------------|--------|-------------------------|-----------------------------------------|
+| `title` | String    | Y  | 추가할 일의 제목 |
+| `description` | String    | N  | 추가할 일의 세부내용 |
+| `due_date` | Number | N | 추가할 일의 기한, unix_timestamp |
+
+### Response
+| 파라미터 | 타입 | 필수여부 | 설명 |
+|--------|-----|-------|-----|
+| `id` | Number | Y | 추가할 일의 고유한 id 값 |
+
+### Response Sample Code
+```json
+{
+    "error": null,
+    "payload" : {
+        "id": 2
+    }
+}
+```
+<br/>
+
+## 할 일 수정하기
+
+| Path       | Method | Description |
+|------------|--------|-------------|
+| `/thing/:id` | PATCH  | 할 일 수정하기 |
+
+### Request
+| 파라미터        | 타입    | 필수여부 | 설명 |
+|---------------|--------|---|-----|
+| `title`       | String | N | 수정할 일의 제목 |
+| `description` | String | N | 수정할 일의 세부내용 |
+| `due_date`     | Number | N | 수정할 일의 기한   |
+| `state`       | String | N | 수정할 일의 현재 상태 |
+
+### Response
+
+### Response Sample Code
+```json
+{
+    "error": null,
+    "payload" : {}
+}
+```
+<br/>
+
+## 할 일 삭제하기
+| Path            | Method | Description |
+|-----------------|--------|-------------|
+| `/thing/:id`    | DELETE | 할 일 삭제하기 |
+
+### Response Sample Code
+```json
+{
+    "error": null,
+    "payload" : {}
+}
+```
