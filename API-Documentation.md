@@ -111,7 +111,7 @@
 ```json
 {
     "error": null,
-    "payload" : {}
+    "payload": {}
 }
 ```
 
@@ -119,10 +119,21 @@
 ```json
 {
     "error": {
-        "message": "Not found.",
+        "message": "NOT FOUND THING.",
         "code": 404
     },
-    "payload" : {}
+    "payload": {}
+}
+```
+
+수정 실패 (유효하지 않은 state 값)
+```json
+{
+    "error": {
+        "message": "INVALID STATE VALUE. MUST USE AMONG 'todo', 'doing', 'done'.",
+        "code": 400
+    },
+    "payload": {}
 }
 ```
 <br/>
@@ -137,7 +148,7 @@
 ```json
 {
     "error": null,
-    "payload" : {}
+    "payload": {}
 }
 ```
 
@@ -145,9 +156,9 @@
 ```json
 {
     "error": {
-        "message": "Not found.",
+        "message": "NOT FOUND THING.",
         "code": 404
     },
-    "payload" : {}
+    "payload": {}
 }
 ```
