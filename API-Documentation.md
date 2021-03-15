@@ -67,7 +67,7 @@
 ## 할 일 추가하기
 | Path    | Method | Description      |                                                                  |
 |---------|--------|------------------|------------------------------------------------------------------|
-| `/thing` | POST   | 할 일 추가하기    | default state="todo" |
+| `/things` | POST   | 할 일 추가하기    | default state="todo" |
 
 ### Request
 | 파라미터      | 타입 | 필수여부 | 설명 |
@@ -96,7 +96,7 @@
 
 | Path       | Method | Description |
 |------------|--------|-------------|
-| `/thing/:id` | PATCH  | 할 일 수정하기 |
+| `/things/:id` | PATCH  | 할 일 수정하기 |
 
 ### Request
 | 파라미터        | 타입    | 필수여부 | 설명 |
@@ -141,7 +141,7 @@
 ## 할 일 삭제하기
 | Path            | Method | Description |
 |-----------------|--------|-------------|
-| `/thing/:id`    | DELETE | 할 일 삭제하기 |
+| `/things/:id`    | DELETE | 할 일 삭제하기 |
 
 ### Response Sample Code
 삭제 성공 (유효한 id 값)
