@@ -134,7 +134,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "INVALID STATE VALUE. MUST USE AMONG 'todo', 'doing', 'done'."
+    "reason": "VALUE FOR KEY 'state' IS INVALID. MUST USE AMONG 'todo', 'doing', 'done'."
 }
 ```
 
