@@ -79,7 +79,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "Value required for key 'title'."
+    "reason": "VALUE REQUIRED FOR KEY 'title'."
 }
 ```
 
@@ -88,7 +88,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "Value for key 'title' is out of range."
+    "reason": "VALUE FOR KEY 'title' IS OUT OF RANGE."
 }
 ```
 
@@ -97,7 +97,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "Value for key 'description' is out of range."
+    "reason": "VALUE FOR KEY 'description' IS OUT OF RANGE."
 }
 ```
 
@@ -143,7 +143,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "Value for key 'title' is out of range."
+    "reason": "VALUE FOR KEY 'title' IS OUT OF RANGE."
 }
 ```
 
@@ -152,7 +152,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "Value for key 'description' is out of range."
+    "reason": "VALUE FOR KEY 'description' IS OUT OF RANGE."
 }
 ```
 <br/>
