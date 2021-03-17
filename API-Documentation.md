@@ -1,7 +1,6 @@
 # API 명세
 > iOS Project Manager API Documentation
 <br/>
-<br/>
 
 ## 할 일 목록 불러오기 
 | Path            | Method | Description                                                      |
