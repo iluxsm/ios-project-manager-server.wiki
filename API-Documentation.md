@@ -1,12 +1,6 @@
 # API 명세
 > iOS Project Manager API Documentation
 <br/>
-
-## 공통 응답 형식
-| 파라미터 | 설명 |
-|--------|-----|
-|`error`| 성공했을 때 null, 실패했을 때 error message 담아서 전달 |
-|`payload`| 헤더와 메타 데이터를 제외한 실질적인 데이터 |
 <br/>
 
 ## 할 일 목록 불러오기 
@@ -24,9 +18,7 @@
 
 ### Response Sample Code
 ```json
-{
-    "error": null,
-    "payload": [
+[
         {
             "state": "todo",
             "list": [
@@ -59,8 +51,7 @@
             "state": "done",
             "list": []
         }
-    ]
-}
+]
 ```
 <br/>
 
@@ -82,14 +73,35 @@
 | `id` | Number | 추가할 일의 고유한 id 값 |
 
 ### Response Sample Code
+추가 성공시 200 OK
+
+추가 실패( title 없이 추가 요청할 때 )
 ```json
+400 Bad Request
 {
-    "error": null,
-    "payload": {
-        "id": 2
-    }
+    "error": true,
+    "reason": "Value required for key 'title'."
 }
 ```
+
+추가 실패( title 이 500자 넘어간 경우 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "Value for key 'title' is out of range."
+}
+```
+
+추가 실패( description이 1000자가 넘어간 경우 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "Value for key 'description' is out of range."
+}
+```
+
 <br/>
 
 ## 할 일 수정하기
@@ -107,33 +119,41 @@
 | `state`       | String | N | 수정할 일의 현재 상태 |
 
 ### Response Sample Code
-수정 성공 (유효한 id 값)
-```json
-{
-    "error": null,
-    "payload": {}
-}
-```
+수정 성공 200 OK
 
 수정 실패 (유효하지 않은 id 값)
 ```json
+404 Not Found
 {
-    "error": {
-        "message": "NOT FOUND THING.",
-        "code": 404
-    },
-    "payload": {}
+    "error": true,
+    "reason": "NOT FOUND THING."
 }
 ```
 
 수정 실패 (유효하지 않은 state 값)
 ```json
+400 Bad Request
 {
-    "error": {
-        "message": "INVALID STATE VALUE. MUST USE AMONG 'todo', 'doing', 'done'.",
-        "code": 400
-    },
-    "payload": {}
+    "error": true,
+    "reason": "INVALID STATE VALUE. MUST USE AMONG 'todo', 'doing', 'done'."
+}
+```
+
+수정 실패( title 이 500자 넘어간 경우 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "Value for key 'title' is out of range."
+}
+```
+
+수정 실패( description이 1000자가 넘어간 경우 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "Value for key 'description' is out of range."
 }
 ```
 <br/>
@@ -144,21 +164,13 @@
 | `/things/:id`    | DELETE | 할 일 삭제하기 |
 
 ### Response Sample Code
-삭제 성공 (유효한 id 값)
-```json
-{
-    "error": null,
-    "payload": {}
-}
-```
+삭제 성공 200 OK
 
 삭제 실패 (유효하지 않은 id 값)
 ```json
+404 Not Found
 {
-    "error": {
-        "message": "NOT FOUND THING.",
-        "code": 404
-    },
-    "payload": {}
+    "error": true,
+    "reason": "NOT FOUND THING."
 }
 ```
