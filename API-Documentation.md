@@ -66,11 +66,6 @@
 | `description` | String    | N  | 추가할 일의 세부내용 |
 | `due_date` | Number | N | 추가할 일의 기한, unix_timestamp |
 
-### Response
-| 파라미터 | 타입 | 설명 |
-|--------|-----|-------|
-| `id` | Number | 추가할 일의 고유한 id 값 |
-
 ### Response Sample Code
 추가 성공시 201 Created
 
