@@ -1,6 +1,8 @@
 # API 명세
 > iOS Project Manager API Documentation
 <br/>
+base_url : http://pm-ggoglru.herokuapp.com/
+<br/>
 
 ## 할 일 목록 불러오기 
 | Path            | Method | Description                                                      |
