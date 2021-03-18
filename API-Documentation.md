@@ -79,7 +79,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE REQUIRED FOR KEY 'title'."
+    "reason": "title is required"
 }
 ```
 
@@ -88,7 +88,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE FOR KEY 'title' IS OUT OF RANGE."
+    "reason": "title is greater than maximum of 500 character(s)"
 }
 ```
 
@@ -97,7 +97,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE FOR KEY 'description' IS OUT OF RANGE."
+    "reason": "description is greater than maximum of 1000 character(s)"
 }
 ```
 
@@ -125,7 +125,7 @@
 404 Not Found
 {
     "error": true,
-    "reason": "NOT FOUND THING."
+    "reason": "Not Found"
 }
 ```
 
@@ -134,7 +134,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE FOR KEY 'state' IS INVALID. MUST USE AMONG 'todo', 'doing', 'done'."
+    "reason": "state is not todo, doing, or done"
 }
 ```
 
@@ -143,7 +143,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE FOR KEY 'title' IS OUT OF RANGE."
+    "reason": "title is greater than maximum of 500 character(s)"
 }
 ```
 
@@ -152,7 +152,7 @@
 400 Bad Request
 {
     "error": true,
-    "reason": "VALUE FOR KEY 'description' IS OUT OF RANGE."
+    "reason": "description is greater than maximum of 1000 character(s)"
 }
 ```
 <br/>
@@ -170,6 +170,6 @@
 404 Not Found
 {
     "error": true,
-    "reason": "NOT FOUND THING."
+    "reason": "Not Found"
 }
 ```
