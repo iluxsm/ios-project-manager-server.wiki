@@ -72,7 +72,7 @@
 | `id` | Number | 추가할 일의 고유한 id 값 |
 
 ### Response Sample Code
-추가 성공시 200 OK
+추가 성공시 201 Created
 
 추가 실패( title 없이 추가 요청할 때 )
 ```json
@@ -118,7 +118,7 @@
 | `state`       | String | N | 수정할 일의 현재 상태 |
 
 ### Response Sample Code
-수정 성공 200 OK
+수정 성공 204 No Content
 
 수정 실패 (유효하지 않은 id 값)
 ```json
@@ -163,7 +163,7 @@
 | `/things/:id`    | DELETE | 할 일 삭제하기 |
 
 ### Response Sample Code
-삭제 성공 200 OK
+삭제 성공 204 No Content
 
 삭제 실패 (유효하지 않은 id 값)
 ```json
