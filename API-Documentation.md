@@ -16,7 +16,7 @@ base_url : http://pm-ggoglru.herokuapp.com/
 | `title` | String    | 불러올 일의 제목 |  |
 | `description` | String    | 불러올 일의 세부내용 | optional |
 | `due_date` | Number   | 불러올 일의 기한(unix_timestamp) | optional |
-| `updated_at` | Number   | 수정된 날짜 |   |
+| `updated_at` | Number   | 불러올 일의 수정된 날짜 |   |
 
 ### Response Sample Code
 ```json
