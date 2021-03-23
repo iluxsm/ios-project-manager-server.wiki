@@ -16,6 +16,7 @@ base_url : http://pm-ggoglru.herokuapp.com/
 | `title` | String    | 불러올 일의 제목 |  |
 | `description` | String    | 불러올 일의 세부내용 | optional |
 | `due_date` | Number   | 불러올 일의 기한(unix_timestamp) | optional |
+| `updated_at` | Number   | 수정된 날짜 |   |
 
 ### Response Sample Code
 ```json
@@ -27,13 +28,15 @@ base_url : http://pm-ggoglru.herokuapp.com/
                     "id": 1,
                     "title": "UML 작성하기",
                     "description": "UML은 Application의 구조를 표현하고 의사를 전달하는데 아주 훌륭한 도구입니다.\n UML을 작성해 봅시다.",
-                    "due_date": 1611523563.719116
+                    "due_date": 1611523563.719116,
+                    "updated_at": 1611523563.719116,
                 },
                 {
                     "id": 3,
                     "title": "밥 먹기",
                     "description": "영양가 있고 맛있는 밥을 먹읍시다.",
-                    "due_date": 1253243563.234236
+                    "due_date": 1253243563.234236,
+                    "updated_at": 1611523563.719116,
                 }
             ]
         },
@@ -44,7 +47,8 @@ base_url : http://pm-ggoglru.herokuapp.com/
                     "id": 2,
                     "title": "API 설계하기",
                     "description": null,
-                    "due_date": 1611523563.719116
+                    "due_date": 1611523563.719116,
+                    "updated_at": 1611523563.719116,
                 }
             ]
         },
