@@ -121,6 +121,15 @@ base_url : http://pm-ggoglru.herokuapp.com/
 ### Response Sample Code
 수정 성공 204 No Content
 
+추가 실패( description이 1000자가 넘어간 경우 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "description is greater than maximum of 1000 character(s)"
+}
+```
+
 수정 실패 (유효하지 않은 id 값)
 ```json
 404 Not Found
