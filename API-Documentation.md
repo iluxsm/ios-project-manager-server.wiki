@@ -121,16 +121,16 @@ base_url : http://pm-ggoglru.herokuapp.com/
 ### Response Sample Code
 수정 성공 204 No Content
 
-추가 실패( description이 1000자가 넘어간 경우 )
+수정 실패( 유효하지 않은 id 값 - type 이 integer 가 아님 )
 ```json
 400 Bad Request
 {
     "error": true,
-    "reason": "description is greater than maximum of 1000 character(s)"
+    "reason": "Id is not integer"
 }
 ```
 
-수정 실패 (유효하지 않은 id 값)
+수정 실패 ( 유효하지 않은 id 값 - 없는 id )
 ```json
 404 Not Found
 {
@@ -175,7 +175,16 @@ base_url : http://pm-ggoglru.herokuapp.com/
 ### Response Sample Code
 삭제 성공 204 No Content
 
-삭제 실패 (유효하지 않은 id 값)
+삭제 실패( 유효하지 않은 id 값 - type 이 integer 가 아님 )
+```json
+400 Bad Request
+{
+    "error": true,
+    "reason": "Id is not integer"
+}
+```
+
+삭제 실패 (유효하지 않은 id 값 - 없는 id )
 ```json
 404 Not Found
 {
